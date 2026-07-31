@@ -1,0 +1,12 @@
+# ShardingSphere-Proxy 全局配置（PoC）
+# 代理对外暴露 MySQL 协议 3307 端口，Rails 的 mysql2 驱动连它
+authority:
+  users:
+    - user: root@%
+      password: poc-password
+  privilege:
+    type: ALL_PERMITTED
+
+props:
+  proxy-frontend-database-protocol-type: MySQL
+  sql-show: true

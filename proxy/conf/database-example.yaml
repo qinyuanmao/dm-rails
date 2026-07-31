@@ -1,0 +1,21 @@
+# ShardingSphere-Proxy 逻辑库配置示例（database-<name>.yaml）
+# 关键点：
+#   1. url 用 jdbc:dmwrap:（本仓库 SPI 包提供的包装驱动，修 CLOB 类型码/列标签大小写）
+#   2. 必须声明 !SINGLE tables "*.*"，否则代理不做表发现、元数据为空
+databaseName: myapp
+
+dataSources:
+  ds_0:
+    url: jdbc:dmwrap://DM_HOST:5236?schema=MYAPP&compatibleMode=mysql&characterEncoding=utf8
+    username: MYAPP
+    password: change-me
+    connectionTimeoutMilliseconds: 30000
+    idleTimeoutMilliseconds: 60000
+    maxLifetimeMilliseconds: 1800000
+    maxPoolSize: 20
+    minPoolSize: 2
+
+rules:
+- !SINGLE
+  tables:
+    - "*.*"

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.naqu</groupId>
+  <artifactId>ss-dm-dialect</artifactId>
+  <version>1.0.0</version>
+  <packaging>jar</packaging>
+  <!-- ShardingSphere-Proxy 5.5.0 的达梦方言 SPI：识别 jdbc:dm: 前缀，方言按 MySQL 主干处理 -->
+  <properties>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.shardingsphere</groupId>
+      <artifactId>shardingsphere-infra-database-core</artifactId>
+      <version>5.5.0</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+</project>
