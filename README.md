@@ -39,7 +39,7 @@ gem 负责 Ruby 侧：把 ActiveRecord 的 MySQL 自省语句（`SHOW FULL FIELD
 
 ```ruby
 # Gemfile
-gem "dm-rails", github: "qinyuanmao/dm-rails"
+gem "dameng-rails"   # rubygems.org（源码仓库为 github.com/qinyuanmao/dm-rails）
 ```
 
 环境变量：

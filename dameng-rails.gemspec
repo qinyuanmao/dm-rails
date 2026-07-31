@@ -3,7 +3,7 @@
 require_relative "lib/dm_rails/version"
 
 Gem::Specification.new do |spec|
-  spec.name    = "dm-rails"
+  spec.name    = "dameng-rails"
   spec.version = DmRails::VERSION
   spec.authors = ["qinyuanmao"]
   spec.email   = ["wandering.garfield@outlook.com"]
