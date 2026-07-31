@@ -9,11 +9,14 @@ module DmRails
   # 表清单用代理可自答的 SHOW TABLES。
   module Introspection
     def column_definitions(table_name)
+      tbl = table_name.to_s.downcase
+      json_cols = DmRails.json_columns.fetch(tbl, [])
       sql = "SELECT fld, ctype, is_null, key_kind, def_val, extra_str FROM #{DmRails.view_name} " \
-            "WHERE tbl = #{quote(table_name.to_s.downcase)} ORDER BY col_order"
+            "WHERE tbl = #{quote(tbl)} ORDER BY col_order"
       execute(sql, "SCHEMA").to_a.map do |row|
         vals = row.is_a?(Hash) ? row.values : row
-        { Field: vals[0], Type: vals[1], Collation: "", Null: vals[2],
+        ctype = json_cols.include?(vals[0]) ? "json" : vals[1]
+        { Field: vals[0], Type: ctype, Collation: "", Null: vals[2],
           Key: vals[3].to_s, Default: dm_rails_normalize_default(vals[4]), Extra: vals[5].to_s,
           Privileges: "", Comment: "" }
       end
